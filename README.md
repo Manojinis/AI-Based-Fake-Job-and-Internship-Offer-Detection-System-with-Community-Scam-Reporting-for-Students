@@ -1,0 +1,2 @@
+# AI-Based-Fake-Job-and-Internship-Offer-Detection-System-with-Community-Scam-Reporting-for-Students
+ScamShield detects fake job postings and recruitment fraud. Users submit job text or images; the backend performs rule-based/ML analysis, OCR, and database processing, while the frontend displays risk scores and reports. Tech stack: Python, Flask, Streamlit, MongoDB Atlas, Tesseract OCR, and DistilBERT.
