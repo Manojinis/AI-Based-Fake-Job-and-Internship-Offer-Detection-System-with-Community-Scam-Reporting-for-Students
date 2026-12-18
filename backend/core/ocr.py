@@ -117,15 +117,18 @@ class OCREngine:
         return self._error
 
     def extract_text(self, image_bytes):
-        if not self.is_available():
-            return "", False
-        import pytesseract
-
+        # Validate the uploaded bytes before checking the external OCR
+        # dependency. This keeps malformed uploads distinguishable from a
+        # machine where Tesseract is not installed.
         try:
             image = Image.open(io.BytesIO(image_bytes))
             image.load()
         except Exception:
             raise OCRImageError("The uploaded file could not be read as an image.") from None
+        if not self.is_available():
+            return "", False
+        import pytesseract
+
         try:
             text = pytesseract.image_to_string(image, lang=self.lang)
         except Exception:
